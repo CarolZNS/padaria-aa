@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Finalizar pedido | Pãodaria Maria{% endblock %}
+
+{% block conteudo %}
+<section class="largura secao checkout">
+  <div>
+    <h1>Finalizar pedido</h1>
+    <form class="formulario" method="post" novalidate>
+      {% csrf_token %}
+      {% for erro in form.non_field_errors %}<p class="aviso aviso--error">{{ erro }}</p>{% endfor %}
+
+      {% include 'pedidos/_campo.html' with campo=form.nome %}
+      {% include 'pedidos/_campo.html' with campo=form.telefone %}
+      {% include 'pedidos/_opcoes.html' with campo=form.tipo %}
+      {% include 'pedidos/_campo.html' with campo=form.horario_retirada alvo='retirada' %}
+      {% include 'pedidos/_campo.html' with campo=form.endereco alvo='entrega' %}
+      {% include 'pedidos/_opcoes.html' with campo=form.momento_pagamento %}
+      {% include 'pedidos/_opcoes.html' with campo=form.forma_pagamento %}
+      {% include 'pedidos/_campo.html' with campo=form.observacao %}
+
+      <button class="botao" type="submit">Enviar pedido</button>
+    </form>
+  </div>
+
+  <aside class="resumo" aria-label="Resumo do pedido">
+    <h2>Seu pedido</h2>
+    <ul class="resumo__itens">
+      {% for item in itens %}
+        <li><span>{{ item.quantidade }}x {{ item.produto.nome }}</span><span>R$ {{ item.subtotal|floatformat:2 }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="resumo__total"><span>Total</span><span class="preco">R$ {{ total|floatformat:2 }}</span></p>
+    <a class="link" href="{% url 'pedidos:carrinho' %}">Alterar carrinho</a>
+  </aside>
+</section>
+
+<script>
+  const camposPorTipo = document.querySelectorAll('[data-tipo]');
+  const opcoesTipo = document.querySelectorAll('input[name="tipo"]');
+  const pagarDepois = document.querySelector('input[name="momento_pagamento"][value="na_entrega"]');
+  const mostrarCamposDoTipo = () => {
+    const escolhido = document.querySelector('input[name="tipo"]:checked')?.value;
+    camposPorTipo.forEach((campo) => { campo.hidden = campo.dataset.tipo !== escolhido; });
+    pagarDepois.nextSibling.textContent = escolhido === 'entrega' ? ' Pagar na entrega' : ' Pagar na retirada';
+  };
+  opcoesTipo.forEach((opcao) => opcao.addEventListener('change', mostrarCamposDoTipo));
+  mostrarCamposDoTipo();
+
+  const opcoesMomento = document.querySelectorAll('input[name="momento_pagamento"]');
+  const dinheiro = document.querySelector('input[name="forma_pagamento"][value="dinheiro"]');
+  const pix = document.querySelector('input[name="forma_pagamento"][value="pix"]');
+  const mostrarFormasDoMomento = () => {
+    const pagaAgora = !pagarDepois.checked;
+    dinheiro.closest('div').hidden = pagaAgora;
+    if (pagaAgora && dinheiro.checked) pix.checked = true;
+  };
+  opcoesMomento.forEach((opcao) => opcao.addEventListener('change', mostrarFormasDoMomento));
+  mostrarFormasDoMomento();
+</script>
+{% endblock %}

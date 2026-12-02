@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Carrinho | Pãodaria Maria{% endblock %}
+
+{% block conteudo %}
+<section class="largura secao">
+  <h1>Carrinho</h1>
+
+  {% if itens %}
+    <ul class="itens">
+      {% for item in itens %}
+        <li class="item">
+          <div class="item__info">
+            <a class="item__nome" href="{{ item.produto.get_absolute_url }}">{{ item.produto.nome }}</a>
+            <span class="item__unitario">R$ {{ item.produto.preco|floatformat:2 }} cada</span>
+          </div>
+          <form class="quantidade" method="post" action="{% url 'pedidos:carrinho_atualizar' item.produto.pk %}">
+            {% csrf_token %}
+            <button type="submit" name="quantidade" value="{{ item.quantidade|add:-1 }}" aria-label="Diminuir quantidade de {{ item.produto.nome }}" {% if item.quantidade <= 1 %}disabled{% endif %}>&minus;</button>
+            <span class="quantidade__valor" aria-label="Quantidade de {{ item.produto.nome }}">{{ item.quantidade }}</span>
+            <button type="submit" name="quantidade" value="{{ item.quantidade|add:1 }}" aria-label="Aumentar quantidade de {{ item.produto.nome }}" {% if item.quantidade >= quantidade_maxima %}disabled{% endif %}>+</button>
+          </form>
+          <span class="preco item__subtotal">R$ {{ item.subtotal|floatformat:2 }}</span>
+          <form method="post" action="{% url 'pedidos:carrinho_remover' item.produto.pk %}">
+            {% csrf_token %}
+            <button class="link link--botao" type="submit" aria-label="Remover {{ item.produto.nome }}">Remover</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="fechamento">
+      <p class="fechamento__total">Total <span class="preco preco--grande">R$ {{ total|floatformat:2 }}</span></p>
+      <div class="fechamento__acoes">
+        <a class="link" href="{% url 'catalogo:produto_lista' %}">Continuar comprando</a>
+        <a class="botao" href="{% url 'pedidos:pedido_finalizar' %}">Finalizar pedido</a>
+      </div>
+    </div>
+  {% else %}
+    <p class="vazio">Seu carrinho está vazio. <a class="link" href="{% url 'catalogo:produto_lista' %}">Ver produtos</a></p>
+  {% endif %}
+</section>
+{% endblock %}

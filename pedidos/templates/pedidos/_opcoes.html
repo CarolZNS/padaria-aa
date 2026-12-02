@@ -1,0 +1,6 @@
+<fieldset class="opcoes{% if campo.errors %} campo--erro{% endif %}">
+  <legend>{{ campo.label }}</legend>
+  {{ campo }}
+  {% if campo.help_text %}<p class="campo__ajuda">{{ campo.help_text }}</p>{% endif %}
+  {% for erro in campo.errors %}<p class="campo__erro">{{ erro }}</p>{% endfor %}
+</fieldset>

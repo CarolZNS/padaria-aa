@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Pedido {{ pedido.codigo }} | Pãodaria Maria{% endblock %}
+
+{% block conteudo %}
+<section class="largura secao checkout">
+  <div>
+    <h1>{{ pedido.status_para_cliente }}</h1>
+
+    {% if pedido.cancelado %}
+      <p>Este pedido foi cancelado. Em caso de dúvida, fale com a padaria por telefone ou WhatsApp.</p>
+    {% else %}
+      <ol class="etapas">
+        {% for etapa in pedido.etapas %}
+          <li class="etapa{% if etapa.feita %} etapa--feita{% endif %}{% if etapa.atual %} etapa--atual{% endif %}" {% if etapa.atual %}aria-current="step"{% endif %}>{{ etapa.rotulo }}</li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    <dl class="dados">
+      <div><dt>Nome</dt><dd>{{ pedido.nome }}</dd></div>
+      <div><dt>Como receber</dt><dd>{{ pedido.get_tipo_display }}</dd></div>
+      {% if pedido.horario_retirada %}<div><dt>Horário de retirada</dt><dd>{{ pedido.horario_retirada|date:"d/m/Y \à\s H:i" }}</dd></div>{% endif %}
+      {% if pedido.endereco %}<div><dt>Endereço</dt><dd>{{ pedido.endereco }}</dd></div>{% endif %}
+      <div>
+        <dt>Pagamento</dt>
+        <dd>
+          {{ pedido.pagamento_para_cliente }}
+          {% if pedido.aguardando_pagamento %}<a class="link" href="{% url 'pedidos:pedido_pagamento' pedido.codigo %}">Pagar agora</a>{% endif %}
+        </dd>
+      </div>
+      {% if pedido.observacao %}<div><dt>Observação</dt><dd>{{ pedido.observacao }}</dd></div>{% endif %}
+    </dl>
+  </div>
+
+  <aside class="resumo" aria-label="Resumo do pedido">
+    <div class="senha">
+      <p class="senha__rotulo">Código do pedido</p>
+      <p class="senha__numero">{{ pedido.codigo }}</p>
+      <p class="senha__nota">Guarde para acompanhar e informe no balcão.</p>
+    </div>
+    <ul class="resumo__itens">
+      {% for item in pedido.itens.all %}
+        <li><span>{{ item.quantidade }}x {{ item.produto.nome }}</span><span>R$ {{ item.subtotal|floatformat:2 }}</span></li>
+      {% endfor %}
+    </ul>
+    <p class="resumo__total"><span>Total</span><span class="preco">R$ {{ pedido.total|floatformat:2 }}</span></p>
+  </aside>
+</section>
+{% endblock %}
