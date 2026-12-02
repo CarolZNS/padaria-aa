@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Pãodaria Maria{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="largura topo__linha">
+      <a class="marca" href="{% url 'catalogo:home' %}">Pãodaria Maria</a>
+      <nav class="menu" aria-label="Principal">
+        <a href="{% url 'catalogo:produto_lista' %}">Produtos</a>
+        <a href="{% url 'pedidos:pedido_acompanhar' %}">Acompanhar pedido</a>
+        <a class="menu__carrinho" href="{% url 'pedidos:carrinho' %}">
+          Carrinho
+          <span class="contador" aria-label="{{ carrinho_quantidade }} itens no carrinho">{{ carrinho_quantidade }}</span>
+        </a>
+      </nav>
+    </div>
+    <div class="azulejo" aria-hidden="true"></div>
+  </header>
+
+  {% if messages %}
+    <div class="largura avisos" role="status">
+      {% for message in messages %}
+        <p class="aviso aviso--{{ message.level_tag }}">{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="conteudo">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="rodape">
+    <div class="largura rodape__linha">
+      <p><strong>Pãodaria Maria</strong><br>Rua Tal, 232, Santos</p>
+      <p>Aberta todos os dias<br>das 6h às 20h</p>
+      <p>Telefone e WhatsApp</p>
+    </div>
+  </footer>
+</body>
+</html>
