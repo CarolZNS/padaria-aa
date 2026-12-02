@@ -1,0 +1,84 @@
+/*
+ * Tema claro do painel com as cores do site. Vale para "claro" e para "automático"
+ * em sistema claro; o modo escuro do Django continua como é.
+ */
+@media (prefers-color-scheme: light) {
+  :root {
+    --primary: #b4532f;
+    --secondary: #2b1d14;
+    --accent: #f0b545;
+    --primary-fg: #fffdf8;
+
+    --body-fg: #2b1d14;
+    --body-bg: #fffdf8;
+    --body-quiet-color: #6b5a4c;
+    --body-medium-color: #4a3a2e;
+    --body-loud-color: #2b1d14;
+
+    --header-color: #eadfce;
+    --breadcrumbs-fg: #f8e9df;
+    --breadcrumbs-bg: #8f3f22;
+
+    --link-fg: #a84a28;
+    --link-hover-color: #2b1d14;
+    --link-selected-fg: #8f3f22;
+
+    --hairline-color: #e4d8c6;
+    --border-color: #c9b9a3;
+
+    --darkened-bg: #faf5ec;
+    --selected-bg: #f1e6d6;
+    --selected-row: #fbeecb;
+
+    --button-bg: #b4532f;
+    --button-hover-bg: #8f3f22;
+    --default-button-bg: #8f3f22;
+    --default-button-hover-bg: #2b1d14;
+    --close-button-bg: #6b5a4c;
+    --close-button-hover-bg: #2b1d14;
+  }
+}
+
+html[data-theme="light"] {
+  --primary: #b4532f;
+  --secondary: #2b1d14;
+  --accent: #f0b545;
+  --primary-fg: #fffdf8;
+
+  --body-fg: #2b1d14;
+  --body-bg: #fffdf8;
+  --body-quiet-color: #6b5a4c;
+  --body-medium-color: #4a3a2e;
+  --body-loud-color: #2b1d14;
+
+  --header-color: #eadfce;
+  --breadcrumbs-fg: #f8e9df;
+  --breadcrumbs-bg: #8f3f22;
+
+  --link-fg: #a84a28;
+  --link-hover-color: #2b1d14;
+  --link-selected-fg: #8f3f22;
+
+  --hairline-color: #e4d8c6;
+  --border-color: #c9b9a3;
+
+  --darkened-bg: #faf5ec;
+  --selected-bg: #f1e6d6;
+  --selected-row: #fbeecb;
+
+  --button-bg: #b4532f;
+  --button-hover-bg: #8f3f22;
+  --default-button-bg: #8f3f22;
+  --default-button-hover-bg: #2b1d14;
+  --close-button-bg: #6b5a4c;
+  --close-button-hover-bg: #2b1d14;
+}
+
+:root {
+  --font-family-primary: 'Instrument Sans', system-ui, sans-serif;
+}
+
+#site-name a {
+  font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+  font-weight: 800;
+}
