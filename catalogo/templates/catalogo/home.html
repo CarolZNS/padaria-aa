@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<section class="abertura">
+  <div class="largura abertura__conteudo">
+    <h1 class="abertura__titulo">Peça de casa.<br>Pegue sem fila.</h1>
+    <p class="abertura__texto">Monte seu pedido, diga a que horas você passa e encontre tudo separado no balcão. Se preferir, a gente leva até a sua porta.</p>
+    <div class="abertura__acoes">
+      <a class="botao" href="{% url 'catalogo:produto_lista' %}">Ver produtos</a>
+      <a class="link" href="{% url 'pedidos:pedido_acompanhar' %}">Já pedi, quero acompanhar</a>
+    </div>
+  </div>
+</section>
+
+<section class="largura secao">
+  <h2>Como funciona</h2>
+  <ol class="passos">
+    <li><strong>Escolha os produtos</strong>Pães, doces, salgados e bebidas, com o preço do balcão.</li>
+    <li><strong>Diga como quer receber</strong>Marque um horário para retirar ou informe o endereço de entrega.</li>
+    <li><strong>Acompanhe pelo código</strong>Você vê quando o pedido entra no forno e quando fica pronto.</li>
+  </ol>
+</section>
+
+<section class="largura secao">
+  <div class="secao__cabecalho">
+    <h2>Os mais pedidos</h2>
+    <a class="link" href="{% url 'catalogo:produto_lista' %}">Ver todos os produtos</a>
+  </div>
+  <ul class="produtos">
+    {% for produto in destaques %}
+      {% include 'catalogo/_produto_card.html' %}
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

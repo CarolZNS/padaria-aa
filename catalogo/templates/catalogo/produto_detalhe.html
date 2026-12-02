@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ produto.nome }} | Pãodaria Maria{% endblock %}
+
+{% block conteudo %}
+<section class="largura secao detalhe">
+  <a class="link" href="{% url 'catalogo:produto_lista' %}?categoria={{ produto.categoria.slug }}">Voltar para {{ produto.categoria.nome }}</a>
+  <img class="detalhe__foto{% if not produto.imagem %} detalhe__foto--icone{% endif %}" src="{{ produto.imagem_url }}" alt="">
+  <h1>{{ produto.nome }}</h1>
+  <p class="detalhe__descricao">{{ produto.descricao }}</p>
+  <p class="preco preco--grande">R$ {{ produto.preco|floatformat:2 }}</p>
+
+  <form class="detalhe__form" method="post" action="{% url 'pedidos:carrinho_adicionar' produto.pk %}">
+    {% csrf_token %}
+    <div class="campo campo--curto">
+      <label for="quantidade">Quantidade</label>
+      <input id="quantidade" type="number" name="quantidade" value="1" min="1" max="50" inputmode="numeric">
+    </div>
+    <button class="botao" type="submit">Adicionar ao carrinho</button>
+  </form>
+</section>
+{% endblock %}

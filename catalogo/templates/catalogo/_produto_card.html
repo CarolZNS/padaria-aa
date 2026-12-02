@@ -1,0 +1,15 @@
+<li class="produto">
+  <img class="produto__foto{% if not produto.imagem %} produto__foto--icone{% endif %}" src="{{ produto.imagem_url }}" alt="" loading="lazy">
+  <p class="produto__categoria">{{ produto.categoria.nome }}</p>
+  <h3 class="produto__nome"><a href="{{ produto.get_absolute_url }}">{{ produto.nome }}</a></h3>
+  <p class="produto__descricao">{{ produto.descricao }}</p>
+  <div class="produto__rodape">
+    <span class="preco">R$ {{ produto.preco|floatformat:2 }}</span>
+    <form method="post" action="{% url 'pedidos:carrinho_adicionar' produto.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="quantidade" value="1">
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button class="botao botao--pequeno" type="submit" aria-label="Adicionar {{ produto.nome }} ao carrinho">Adicionar</button>
+    </form>
+  </div>
+</li>
