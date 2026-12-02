@@ -8,23 +8,23 @@
     <h1>Pagamento</h1>
     <p class="aviso">Demonstração: esta tela simula o pagamento online. Nenhum valor é cobrado e nenhum dado de cartão é pedido.</p>
 
-    <p class="pagamento__total">Total a pagar com {{ pedido.get_forma_pagamento_display|lower }} <span class="preco preco--grande">R$ {{ pedido.total|floatformat:2 }}</span></p>
+    <p class="pagamento-total">Total a pagar com {{ order.get_forma_pagamento_display|lower }} <span class="preco preco-grande">R$ {{ order.total|floatformat:2 }}</span></p>
 
-    <form class="pagamento__acoes" method="post">
+    <form class="pagamento-acoes" method="post">
       {% csrf_token %}
       <button class="botao" type="submit">Simular pagamento aprovado</button>
-      <a class="link" href="{{ pedido.get_absolute_url }}">Pagar depois</a>
+      <a class="link" href="{{ order.get_absolute_url }}">Pagar depois</a>
     </form>
   </div>
 
   <aside class="resumo" aria-label="Resumo do pedido">
-    <h2>Pedido {{ pedido.codigo }}</h2>
-    <ul class="resumo__itens">
-      {% for item in pedido.itens.all %}
+    <h2>Pedido {{ order.codigo }}</h2>
+    <ul class="resumo-itens">
+      {% for item in order.itens.all %}
         <li><span>{{ item.quantidade }}x {{ item.produto.nome }}</span><span>R$ {{ item.subtotal|floatformat:2 }}</span></li>
       {% endfor %}
     </ul>
-    <p class="resumo__total"><span>Total</span><span class="preco">R$ {{ pedido.total|floatformat:2 }}</span></p>
+    <p class="resumo-total"><span>Total</span><span class="preco">R$ {{ order.total|floatformat:2 }}</span></p>
   </aside>
 </section>
 {% endblock %}

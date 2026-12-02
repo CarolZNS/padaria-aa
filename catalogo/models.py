@@ -3,27 +3,29 @@ from django.db import models
 from django.templatetags.static import static
 from django.urls import reverse
 
-ICONE_PADRAO = 'img/produtos/pao.png'
-ICONES_POR_CATEGORIA = {
+DEFAULT_ICON = 'img/produtos/pao.png'
+ICONS_BY_CATEGORY = {
     'paes': 'img/produtos/pao.png',
     'doces': 'img/produtos/muffin.png',
     'salgados': 'img/produtos/croissant.png',
 }
 
 
-class Categoria(models.Model):
+class Category(models.Model):
     nome = models.CharField(max_length=60, unique=True)
     slug = models.SlugField(max_length=60, unique=True)
 
     class Meta:
         ordering = ['nome']
+        verbose_name = 'categoria'
+        verbose_name_plural = 'categorias'
 
     def __str__(self):
         return self.nome
 
 
-class Produto(models.Model):
-    categoria = models.ForeignKey(Categoria, on_delete=models.PROTECT, related_name='produtos')
+class Product(models.Model):
+    categoria = models.ForeignKey(Category, on_delete=models.PROTECT, related_name='produtos')
     nome = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True)
     descricao = models.TextField('descrição', blank=True)
@@ -39,6 +41,8 @@ class Produto(models.Model):
 
     class Meta:
         ordering = ['categoria__nome', 'nome']
+        verbose_name = 'produto'
+        verbose_name_plural = 'produtos'
 
     def __str__(self):
         return self.nome
@@ -47,7 +51,7 @@ class Produto(models.Model):
         return reverse('catalogo:produto_detalhe', args=[self.slug])
 
     @property
-    def imagem_url(self):
+    def image_url(self):
         if self.imagem:
             return self.imagem.url
-        return static(ICONES_POR_CATEGORIA.get(self.categoria.slug, ICONE_PADRAO))
+        return static(ICONS_BY_CATEGORY.get(self.categoria.slug, DEFAULT_ICON))

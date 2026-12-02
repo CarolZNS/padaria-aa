@@ -7,22 +7,22 @@
   <h1>Produtos</h1>
 
   <form class="busca" method="get" role="search">
-    {% if categoria_slug %}<input type="hidden" name="categoria" value="{{ categoria_slug }}">{% endif %}
+    {% if category_slug %}<input type="hidden" name="categoria" value="{{ category_slug }}">{% endif %}
     <label class="so-leitor" for="busca">Buscar produto</label>
-    <input id="busca" type="search" name="q" value="{{ busca }}" placeholder="Buscar produto">
-    <button class="botao botao--contorno" type="submit">Buscar</button>
+    <input id="busca" type="search" name="q" value="{{ search }}" placeholder="Buscar produto">
+    <button class="botao botao-contorno" type="submit">Buscar</button>
   </form>
 
   <nav class="filtros" aria-label="Categorias">
-    <a href="{% url 'catalogo:produto_lista' %}" {% if not categoria_slug %}aria-current="page"{% endif %}>Tudo</a>
-    {% for categoria in categorias %}
-      <a href="?categoria={{ categoria.slug }}" {% if categoria.slug == categoria_slug %}aria-current="page"{% endif %}>{{ categoria.nome }}</a>
+    <a href="{% url 'catalogo:produto_lista' %}" {% if not category_slug %}aria-current="page"{% endif %}>Tudo</a>
+    {% for category in categories %}
+      <a href="?categoria={{ category.slug }}" {% if category.slug == category_slug %}aria-current="page"{% endif %}>{{ category.nome }}</a>
     {% endfor %}
   </nav>
 
-  {% if produtos %}
+  {% if products %}
     <ul class="produtos">
-      {% for produto in produtos %}
+      {% for product in products %}
         {% include 'catalogo/_produto_card.html' %}
       {% endfor %}
     </ul>

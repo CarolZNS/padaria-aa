@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
             name='Pedido',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('codigo', models.CharField(default=pedidos.models.gerar_codigo, editable=False, max_length=6, unique=True, verbose_name='código')),
+                ('codigo', models.CharField(default=pedidos.models.generate_order_code, editable=False, max_length=6, unique=True, verbose_name='código')),
                 ('nome', models.CharField(max_length=100)),
                 ('telefone', models.CharField(max_length=20)),
                 ('tipo', models.CharField(choices=[('retirada', 'Retirar na padaria'), ('entrega', 'Receber em casa')], default='retirada', max_length=10, verbose_name='como receber')),

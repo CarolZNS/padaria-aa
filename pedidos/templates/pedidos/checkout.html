@@ -8,7 +8,7 @@
     <h1>Finalizar pedido</h1>
     <form class="formulario" method="post" novalidate>
       {% csrf_token %}
-      {% for erro in form.non_field_errors %}<p class="aviso aviso--error">{{ erro }}</p>{% endfor %}
+      {% for erro in form.non_field_errors %}<p class="aviso aviso-error">{{ erro }}</p>{% endfor %}
 
       {% include 'pedidos/_campo.html' with campo=form.nome %}
       {% include 'pedidos/_campo.html' with campo=form.telefone %}
@@ -25,12 +25,12 @@
 
   <aside class="resumo" aria-label="Resumo do pedido">
     <h2>Seu pedido</h2>
-    <ul class="resumo__itens">
-      {% for item in itens %}
-        <li><span>{{ item.quantidade }}x {{ item.produto.nome }}</span><span>R$ {{ item.subtotal|floatformat:2 }}</span></li>
+    <ul class="resumo-itens">
+      {% for item in items %}
+        <li><span>{{ item.quantity }}x {{ item.product.nome }}</span><span>R$ {{ item.subtotal|floatformat:2 }}</span></li>
       {% endfor %}
     </ul>
-    <p class="resumo__total"><span>Total</span><span class="preco">R$ {{ total|floatformat:2 }}</span></p>
+    <p class="resumo-total"><span>Total</span><span class="preco">R$ {{ total|floatformat:2 }}</span></p>
     <a class="link" href="{% url 'pedidos:carrinho' %}">Alterar carrinho</a>
   </aside>
 </section>

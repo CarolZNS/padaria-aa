@@ -3,57 +3,64 @@ import secrets
 from django.db import models
 from django.urls import reverse
 
-from catalogo.models import Produto
+from catalogo.models import Product
 
-# Sem 0/O e 1/I para o cliente não errar ao digitar o código.
-ALFABETO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-TAMANHO_CODIGO = 6
-
-
-def gerar_codigo():
-    return ''.join(secrets.choice(ALFABETO_CODIGO) for _ in range(TAMANHO_CODIGO))
+ALPHA_NUMBER = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+ORDER_NUM_SIZE = 6
 
 
-class Pedido(models.Model):
-    class Tipo(models.TextChoices):
-        RETIRADA = 'retirada', 'Retirar na padaria'
-        ENTREGA = 'entrega', 'Receber em casa'
+def generate_order_code():
+    return ''.join(secrets.choice(ALPHA_NUMBER) for _ in range(ORDER_NUM_SIZE))
 
-    class MomentoPagamento(models.TextChoices):
-        AGORA = 'agora', 'Pagar agora'
-        NA_ENTREGA = 'na_entrega', 'Pagar na retirada ou na entrega'
 
-    class Pagamento(models.TextChoices):
+class Order(models.Model):
+    class DeliveryMethod(models.TextChoices):
+        PICKUP = 'retirada', 'Retirar na padaria'
+        DELIVERY = 'entrega', 'Receber em casa'
+
+    class PaymentTiming(models.TextChoices):
+        NOW = 'agora', 'Pagar agora'
+        ON_DELIVERY = 'na_entrega', 'Pagar na retirada ou na entrega'
+
+    class PaymentMethod(models.TextChoices):
         PIX = 'pix', 'Pix'
-        CARTAO = 'cartao', 'Cartão'
-        DINHEIRO = 'dinheiro', 'Dinheiro'
+        CARD = 'cartao', 'Cartão'
+        CASH = 'dinheiro', 'Dinheiro'
 
     class Status(models.TextChoices):
-        RECEBIDO = 'recebido', 'Recebido'
-        EM_PREPARO = 'em_preparo', 'Em preparo'
-        PRONTO = 'pronto', 'Pronto / saiu para entrega'
-        CONCLUIDO = 'concluido', 'Concluído'
-        CANCELADO = 'cancelado', 'Cancelado'
+        RECEIVED = 'recebido', 'Recebido'
+        PREPARING = 'em_preparo', 'Em preparo'
+        READY = 'pronto', 'Pronto / saiu para entrega'
+        DONE = 'concluido', 'Concluído'
+        CANCELLED = 'cancelado', 'Cancelado'
 
-    FLUXO = [Status.RECEBIDO, Status.EM_PREPARO, Status.PRONTO, Status.CONCLUIDO]
+    FLOW = [Status.RECEIVED, Status.PREPARING, Status.READY, Status.DONE]
 
-    codigo = models.CharField('código', max_length=TAMANHO_CODIGO, unique=True, default=gerar_codigo, editable=False)
+    codigo = models.CharField(
+        'código', max_length=ORDER_NUM_SIZE, unique=True, default=generate_order_code, editable=False
+    )
     nome = models.CharField(max_length=100)
     telefone = models.CharField(max_length=20)
-    tipo = models.CharField('como receber', max_length=10, choices=Tipo.choices, default=Tipo.RETIRADA)
+    tipo = models.CharField(
+        'como receber', max_length=10, choices=DeliveryMethod.choices, default=DeliveryMethod.PICKUP
+    )
     endereco = models.CharField('endereço de entrega', max_length=200, blank=True)
     horario_retirada = models.DateTimeField('horário de retirada', null=True, blank=True)
     momento_pagamento = models.CharField(
-        'quando pagar', max_length=10, choices=MomentoPagamento.choices, default=MomentoPagamento.AGORA
+        'quando pagar', max_length=10, choices=PaymentTiming.choices, default=PaymentTiming.NOW
     )
-    forma_pagamento = models.CharField('forma de pagamento', max_length=10, choices=Pagamento.choices, default=Pagamento.PIX)
+    forma_pagamento = models.CharField(
+        'forma de pagamento', max_length=10, choices=PaymentMethod.choices, default=PaymentMethod.PIX
+    )
     pago = models.BooleanField(default=False)
     observacao = models.TextField('observação', blank=True)
-    status = models.CharField(max_length=12, choices=Status.choices, default=Status.RECEBIDO)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.RECEIVED)
     criado_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-criado_em']
+        verbose_name = 'pedido'
+        verbose_name_plural = 'pedidos'
 
     def __str__(self):
         return f'Pedido {self.codigo}'
@@ -66,59 +73,63 @@ class Pedido(models.Model):
         return sum(item.subtotal for item in self.itens.all())
 
     @property
-    def cancelado(self):
-        return self.status == self.Status.CANCELADO
+    def is_pickup(self):
+        return self.tipo == self.DeliveryMethod.PICKUP
 
     @property
-    def paga_pelo_site(self):
-        return self.momento_pagamento == self.MomentoPagamento.AGORA
+    def is_cancelled(self):
+        return self.status == self.Status.CANCELLED
 
     @property
-    def aguardando_pagamento(self):
-        return self.paga_pelo_site and not self.pago and not self.cancelado
+    def pays_online(self):
+        return self.momento_pagamento == self.PaymentTiming.NOW
 
-    def pagamento_resumo(self):
-        if self.paga_pelo_site:
-            onde = 'pelo site'
+    @property
+    def awaiting_payment(self):
+        return self.pays_online and not self.pago and not self.is_cancelled
+
+    def payment_summary(self):
+        if self.pays_online:
+            where = 'pelo site'
         else:
-            onde = 'na retirada' if self.tipo == self.Tipo.RETIRADA else 'na entrega'
-        return f'{self.get_forma_pagamento_display()}, {onde}'
+            where = 'na retirada' if self.is_pickup else 'na entrega'
+        return f'{self.get_forma_pagamento_display()}, {where}'
 
-    def pagamento_para_cliente(self):
-        if not self.paga_pelo_site:
-            return self.pagamento_resumo()
-        situacao = 'pago' if self.pago else 'aguardando pagamento'
-        return f'{self.pagamento_resumo()} ({situacao})'
+    def payment_label(self):
+        if not self.pays_online:
+            return self.payment_summary()
+        situation = 'pago' if self.pago else 'aguardando pagamento'
+        return f'{self.payment_summary()} ({situation})'
 
-    def _rotulo_etapa(self, status):
-        if status == self.Status.PRONTO:
-            return 'Pronto para retirada' if self.tipo == self.Tipo.RETIRADA else 'Saiu para entrega'
-        if status == self.Status.CONCLUIDO:
-            return 'Retirado' if self.tipo == self.Tipo.RETIRADA else 'Entregue'
+    def _step_label(self, status):
+        if status == self.Status.READY:
+            return 'Pronto para retirada' if self.is_pickup else 'Saiu para entrega'
+        if status == self.Status.DONE:
+            return 'Retirado' if self.is_pickup else 'Entregue'
         return status.label
 
-    def etapas(self):
-        if self.cancelado:
+    def steps(self):
+        if self.is_cancelled:
             return []
-        posicao_atual = self.FLUXO.index(self.status)
+        current_position = self.FLOW.index(self.status)
         return [
             {
-                'rotulo': self._rotulo_etapa(status),
-                'feita': posicao < posicao_atual,
-                'atual': posicao == posicao_atual,
+                'label': self._step_label(status),
+                'done': position < current_position,
+                'current': position == current_position,
             }
-            for posicao, status in enumerate(self.FLUXO)
+            for position, status in enumerate(self.FLOW)
         ]
 
-    def status_para_cliente(self):
-        return 'Cancelado' if self.cancelado else self._rotulo_etapa(self.Status(self.status))
+    def status_label(self):
+        return 'Cancelado' if self.is_cancelled else self._step_label(self.Status(self.status))
 
 
-class ItemPedido(models.Model):
-    pedido = models.ForeignKey(Pedido, on_delete=models.CASCADE, related_name='itens')
-    produto = models.ForeignKey(Produto, on_delete=models.PROTECT)
+class OrderItem(models.Model):
+    pedido = models.ForeignKey(Order, on_delete=models.CASCADE, related_name='itens')
+    produto = models.ForeignKey(Product, on_delete=models.PROTECT)
     quantidade = models.PositiveIntegerField()
-    # Cópia do preço no momento da compra: mudar o preço do produto não altera pedidos antigos.
+
     preco_unitario = models.DecimalField('preço unitário', max_digits=7, decimal_places=2)
 
     class Meta:

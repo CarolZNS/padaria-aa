@@ -3,29 +3,29 @@ from datetime import time
 from django import forms
 from django.utils import timezone
 
-from .carrinho import QUANTIDADE_MAXIMA
-from .models import Pedido
+from .carrinho import MAX_QUANTITY
+from .models import Order
 
-ABERTURA = time(6, 0)
-FECHAMENTO = time(20, 0)
-FORMATO_DATETIME_LOCAL = '%Y-%m-%dT%H:%M'
-
-
-class QuantidadeForm(forms.Form):
-    quantidade = forms.IntegerField(min_value=1, max_value=QUANTIDADE_MAXIMA, initial=1)
+OPENING_TIME = time(6, 0)
+CLOSING_TIME = time(20, 0)
+DATETIME_LOCAL_FORMAT = '%Y-%m-%dT%H:%M'
 
 
-class PedidoForm(forms.ModelForm):
+class QuantityForm(forms.Form):
+    quantidade = forms.IntegerField(min_value=1, max_value=MAX_QUANTITY, initial=1)
+
+
+class OrderForm(forms.ModelForm):
     horario_retirada = forms.DateTimeField(
         label='Horário de retirada',
         required=False,
-        input_formats=[FORMATO_DATETIME_LOCAL],
-        widget=forms.DateTimeInput(format=FORMATO_DATETIME_LOCAL, attrs={'type': 'datetime-local'}),
+        input_formats=[DATETIME_LOCAL_FORMAT],
+        widget=forms.DateTimeInput(format=DATETIME_LOCAL_FORMAT, attrs={'type': 'datetime-local'}),
         help_text='Atendemos todos os dias, das 6h às 20h.',
     )
 
     class Meta:
-        model = Pedido
+        model = Order
         fields = [
             'nome', 'telefone', 'tipo', 'horario_retirada', 'endereco',
             'momento_pagamento', 'forma_pagamento', 'observacao',
@@ -42,31 +42,31 @@ class PedidoForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        agora = timezone.localtime().strftime(FORMATO_DATETIME_LOCAL)
-        self.fields['horario_retirada'].widget.attrs['min'] = agora
+        now = timezone.localtime().strftime(DATETIME_LOCAL_FORMAT)
+        self.fields['horario_retirada'].widget.attrs['min'] = now
 
     def clean_horario_retirada(self):
-        horario = self.cleaned_data['horario_retirada']
-        if horario is None:
-            return horario
-        if horario <= timezone.now():
+        pickup_time = self.cleaned_data['horario_retirada']
+        if pickup_time is None:
+            return pickup_time
+        if pickup_time <= timezone.now():
             raise forms.ValidationError('Escolha um horário a partir de agora.')
-        if not ABERTURA <= timezone.localtime(horario).time() <= FECHAMENTO:
+        if not OPENING_TIME <= timezone.localtime(pickup_time).time() <= CLOSING_TIME:
             raise forms.ValidationError('Escolha um horário entre 6h e 20h.')
-        return horario
+        return pickup_time
 
     def clean(self):
-        dados = super().clean()
-        tipo = dados.get('tipo')
-        if tipo == Pedido.Tipo.ENTREGA:
-            dados['horario_retirada'] = None
-            if not dados.get('endereco'):
+        data = super().clean()
+        delivery_method = data.get('tipo')
+        if delivery_method == Order.DeliveryMethod.DELIVERY:
+            data['horario_retirada'] = None
+            if not data.get('endereco'):
                 self.add_error('endereco', 'Informe o endereço para a entrega.')
-        if tipo == Pedido.Tipo.RETIRADA:
-            dados['endereco'] = ''
-            if not dados.get('horario_retirada') and 'horario_retirada' not in self.errors:
+        if delivery_method == Order.DeliveryMethod.PICKUP:
+            data['endereco'] = ''
+            if not data.get('horario_retirada') and 'horario_retirada' not in self.errors:
                 self.add_error('horario_retirada', 'Informe quando você vem buscar.')
-        paga_agora = dados.get('momento_pagamento') == Pedido.MomentoPagamento.AGORA
-        if paga_agora and dados.get('forma_pagamento') == Pedido.Pagamento.DINHEIRO:
+        pays_now = data.get('momento_pagamento') == Order.PaymentTiming.NOW
+        if pays_now and data.get('forma_pagamento') == Order.PaymentMethod.CASH:
             self.add_error('forma_pagamento', 'Para pagar agora, escolha Pix ou cartão.')
-        return dados
+        return data

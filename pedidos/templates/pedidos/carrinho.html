@@ -6,32 +6,32 @@
 <section class="largura secao">
   <h1>Carrinho</h1>
 
-  {% if itens %}
+  {% if items %}
     <ul class="itens">
-      {% for item in itens %}
+      {% for item in items %}
         <li class="item">
-          <div class="item__info">
-            <a class="item__nome" href="{{ item.produto.get_absolute_url }}">{{ item.produto.nome }}</a>
-            <span class="item__unitario">R$ {{ item.produto.preco|floatformat:2 }} cada</span>
+          <div class="item-info">
+            <a class="item-nome" href="{{ item.product.get_absolute_url }}">{{ item.product.nome }}</a>
+            <span class="item-unitario">R$ {{ item.product.preco|floatformat:2 }} cada</span>
           </div>
-          <form class="quantidade" method="post" action="{% url 'pedidos:carrinho_atualizar' item.produto.pk %}">
+          <form class="quantidade" method="post" action="{% url 'pedidos:carrinho_atualizar' item.product.pk %}">
             {% csrf_token %}
-            <button type="submit" name="quantidade" value="{{ item.quantidade|add:-1 }}" aria-label="Diminuir quantidade de {{ item.produto.nome }}" {% if item.quantidade <= 1 %}disabled{% endif %}>&minus;</button>
-            <span class="quantidade__valor" aria-label="Quantidade de {{ item.produto.nome }}">{{ item.quantidade }}</span>
-            <button type="submit" name="quantidade" value="{{ item.quantidade|add:1 }}" aria-label="Aumentar quantidade de {{ item.produto.nome }}" {% if item.quantidade >= quantidade_maxima %}disabled{% endif %}>+</button>
+            <button type="submit" name="quantidade" value="{{ item.quantity|add:-1 }}" aria-label="Diminuir quantidade de {{ item.product.nome }}" {% if item.quantity <= 1 %}disabled{% endif %}>&minus;</button>
+            <span class="quantidade-valor" aria-label="Quantidade de {{ item.product.nome }}">{{ item.quantity }}</span>
+            <button type="submit" name="quantidade" value="{{ item.quantity|add:1 }}" aria-label="Aumentar quantidade de {{ item.product.nome }}" {% if item.quantity >= max_quantity %}disabled{% endif %}>+</button>
           </form>
-          <span class="preco item__subtotal">R$ {{ item.subtotal|floatformat:2 }}</span>
-          <form method="post" action="{% url 'pedidos:carrinho_remover' item.produto.pk %}">
+          <span class="preco item-subtotal">R$ {{ item.subtotal|floatformat:2 }}</span>
+          <form method="post" action="{% url 'pedidos:carrinho_remover' item.product.pk %}">
             {% csrf_token %}
-            <button class="link link--botao" type="submit" aria-label="Remover {{ item.produto.nome }}">Remover</button>
+            <button class="link link-botao" type="submit" aria-label="Remover {{ item.product.nome }}">Remover</button>
           </form>
         </li>
       {% endfor %}
     </ul>
 
     <div class="fechamento">
-      <p class="fechamento__total">Total <span class="preco preco--grande">R$ {{ total|floatformat:2 }}</span></p>
-      <div class="fechamento__acoes">
+      <p class="fechamento-total">Total <span class="preco preco-grande">R$ {{ total|floatformat:2 }}</span></p>
+      <div class="fechamento-acoes">
         <a class="link" href="{% url 'catalogo:produto_lista' %}">Continuar comprando</a>
         <a class="botao" href="{% url 'pedidos:pedido_finalizar' %}">Finalizar pedido</a>
       </div>

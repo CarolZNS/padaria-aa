@@ -1,39 +1,39 @@
 from django.shortcuts import get_object_or_404, render
 
-from .models import Categoria, Produto
+from .models import Category, Product
 
 
-def _produtos_disponiveis():
-    return Produto.objects.filter(disponivel=True).select_related('categoria')
+def _available_products():
+    return Product.objects.filter(disponivel=True).select_related('categoria')
 
 
 def home(request):
-    contexto = {
-        'destaques': _produtos_disponiveis().filter(destaque=True)[:6],
-        'categorias': Categoria.objects.all(),
+    context = {
+        'featured_products': _available_products().filter(destaque=True)[:6],
+        'categories': Category.objects.all(),
     }
-    return render(request, 'catalogo/home.html', contexto)
+    return render(request, 'catalogo/home.html', context)
 
 
-def produto_lista(request):
-    produtos = _produtos_disponiveis()
-    categoria_slug = request.GET.get('categoria', '')
-    busca = request.GET.get('q', '').strip()
+def product_list(request):
+    products = _available_products()
+    category_slug = request.GET.get('categoria', '')
+    search = request.GET.get('q', '').strip()
 
-    if categoria_slug:
-        produtos = produtos.filter(categoria__slug=categoria_slug)
-    if busca:
-        produtos = produtos.filter(nome__icontains=busca)
+    if category_slug:
+        products = products.filter(categoria__slug=category_slug)
+    if search:
+        products = products.filter(nome__icontains=search)
 
-    contexto = {
-        'produtos': produtos,
-        'categorias': Categoria.objects.all(),
-        'categoria_slug': categoria_slug,
-        'busca': busca,
+    context = {
+        'products': products,
+        'categories': Category.objects.all(),
+        'category_slug': category_slug,
+        'search': search,
     }
-    return render(request, 'catalogo/produto_lista.html', contexto)
+    return render(request, 'catalogo/produto_lista.html', context)
 
 
-def produto_detalhe(request, slug):
-    produto = get_object_or_404(_produtos_disponiveis(), slug=slug)
-    return render(request, 'catalogo/produto_detalhe.html', {'produto': produto})
+def product_detail(request, slug):
+    product = get_object_or_404(_available_products(), slug=slug)
+    return render(request, 'catalogo/produto_detalhe.html', {'product': product})

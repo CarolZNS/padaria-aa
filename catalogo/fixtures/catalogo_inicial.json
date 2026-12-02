@@ -1,6 +1,6 @@
 [
   {
-    "model": "catalogo.categoria",
+    "model": "catalogo.category",
     "pk": 1,
     "fields": {
       "nome": "Pães",
@@ -8,7 +8,7 @@
     }
   },
   {
-    "model": "catalogo.categoria",
+    "model": "catalogo.category",
     "pk": 2,
     "fields": {
       "nome": "Doces",
@@ -16,7 +16,7 @@
     }
   },
   {
-    "model": "catalogo.categoria",
+    "model": "catalogo.category",
     "pk": 3,
     "fields": {
       "nome": "Salgados",
@@ -24,7 +24,7 @@
     }
   },
   {
-    "model": "catalogo.categoria",
+    "model": "catalogo.category",
     "pk": 4,
     "fields": {
       "nome": "Bebidas",
@@ -32,7 +32,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 1,
     "fields": {
       "categoria": 1,
@@ -46,7 +46,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 2,
     "fields": {
       "categoria": 1,
@@ -60,7 +60,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 3,
     "fields": {
       "categoria": 1,
@@ -74,7 +74,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 4,
     "fields": {
       "categoria": 1,
@@ -88,7 +88,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 5,
     "fields": {
       "categoria": 2,
@@ -102,7 +102,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 6,
     "fields": {
       "categoria": 2,
@@ -116,7 +116,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 7,
     "fields": {
       "categoria": 2,
@@ -130,7 +130,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 8,
     "fields": {
       "categoria": 3,
@@ -144,7 +144,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 9,
     "fields": {
       "categoria": 1,
@@ -158,7 +158,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 10,
     "fields": {
       "categoria": 3,
@@ -172,7 +172,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 11,
     "fields": {
       "categoria": 4,
@@ -186,7 +186,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 12,
     "fields": {
       "categoria": 4,
@@ -200,7 +200,7 @@
     }
   },
   {
-    "model": "catalogo.produto",
+    "model": "catalogo.product",
     "pk": 13,
     "fields": {
       "categoria": 1,

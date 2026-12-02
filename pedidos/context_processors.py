@@ -1,5 +1,5 @@
-from .carrinho import Carrinho
+from .carrinho import Cart
 
 
-def carrinho(request):
-    return {'carrinho_quantidade': Carrinho(request.session).quantidade_total}
+def cart(request):
+    return {'cart_quantity': Cart(request.session).total_quantity}

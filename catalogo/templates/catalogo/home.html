@@ -2,10 +2,10 @@
 
 {% block conteudo %}
 <section class="abertura">
-  <div class="largura abertura__conteudo">
-    <h1 class="abertura__titulo">Peça de casa.<br>Pegue sem fila.</h1>
-    <p class="abertura__texto">Monte seu pedido, diga a que horas você passa e encontre tudo separado no balcão. Se preferir, a gente leva até a sua porta.</p>
-    <div class="abertura__acoes">
+  <div class="largura abertura-conteudo">
+    <h1 class="abertura-titulo">Peça de casa.<br>Pegue sem fila.</h1>
+    <p class="abertura-texto">Monte seu pedido, diga a que horas você passa e encontre tudo separado no balcão. Se preferir, a gente leva até a sua porta.</p>
+    <div class="abertura-acoes">
       <a class="botao" href="{% url 'catalogo:produto_lista' %}">Ver produtos</a>
       <a class="link" href="{% url 'pedidos:pedido_acompanhar' %}">Já pedi, quero acompanhar</a>
     </div>
@@ -22,12 +22,12 @@
 </section>
 
 <section class="largura secao">
-  <div class="secao__cabecalho">
+  <div class="secao-cabecalho">
     <h2>Os mais pedidos</h2>
     <a class="link" href="{% url 'catalogo:produto_lista' %}">Ver todos os produtos</a>
   </div>
   <ul class="produtos">
-    {% for produto in destaques %}
+    {% for product in featured_products %}
       {% include 'catalogo/_produto_card.html' %}
     {% endfor %}
   </ul>

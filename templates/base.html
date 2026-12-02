@@ -14,14 +14,14 @@
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="topo">
-    <div class="largura topo__linha">
+    <div class="largura topo-linha">
       <a class="marca" href="{% url 'catalogo:home' %}">Pãodaria Maria</a>
       <nav class="menu" aria-label="Principal">
         <a href="{% url 'catalogo:produto_lista' %}">Produtos</a>
         <a href="{% url 'pedidos:pedido_acompanhar' %}">Acompanhar pedido</a>
-        <a class="menu__carrinho" href="{% url 'pedidos:carrinho' %}">
+        <a class="menu-carrinho" href="{% url 'pedidos:carrinho' %}">
           Carrinho
-          <span class="contador" aria-label="{{ carrinho_quantidade }} itens no carrinho">{{ carrinho_quantidade }}</span>
+          <span class="contador" aria-label="{{ cart_quantity }} itens no carrinho">{{ cart_quantity }}</span>
         </a>
       </nav>
     </div>
@@ -31,7 +31,7 @@
   {% if messages %}
     <div class="largura avisos" role="status">
       {% for message in messages %}
-        <p class="aviso aviso--{{ message.level_tag }}">{{ message }}</p>
+        <p class="aviso aviso-{{ message.level_tag }}">{{ message }}</p>
       {% endfor %}
     </div>
   {% endif %}
@@ -41,7 +41,7 @@
   </main>
 
   <footer class="rodape">
-    <div class="largura rodape__linha">
+    <div class="largura rodape-linha">
       <p><strong>Pãodaria Maria</strong><br>Rua Tal, 232, Santos</p>
       <p>Aberta todos os dias<br>das 6h às 20h</p>
       <p>Telefone e WhatsApp</p>

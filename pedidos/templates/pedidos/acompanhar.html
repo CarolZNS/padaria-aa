@@ -8,11 +8,11 @@
   <p>Digite o código de 6 caracteres que apareceu quando você enviou o pedido.</p>
   <form class="busca" method="get">
     <label class="so-leitor" for="codigo">Código do pedido</label>
-    <input id="codigo" class="busca__codigo" type="text" name="codigo" value="{{ codigo }}" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2QX" required>
+    <input id="codigo" class="busca-codigo" type="text" name="codigo" value="{{ code }}" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Ex.: K7M2QX" required>
     <button class="botao" type="submit">Acompanhar</button>
   </form>
-  {% if codigo %}
-    <p class="campo__erro">Não encontramos nenhum pedido com o código {{ codigo }}. Confira as letras e os números e tente de novo.</p>
+  {% if code %}
+    <p class="campo-erro">Não encontramos nenhum pedido com o código {{ code }}. Confira as letras e os números e tente de novo.</p>
   {% endif %}
 </section>
 {% endblock %}

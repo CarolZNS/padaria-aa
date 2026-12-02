@@ -5,12 +5,12 @@ from . import views
 app_name = 'pedidos'
 
 urlpatterns = [
-    path('carrinho/', views.carrinho, name='carrinho'),
-    path('carrinho/adicionar/<int:produto_id>/', views.carrinho_adicionar, name='carrinho_adicionar'),
-    path('carrinho/atualizar/<int:produto_id>/', views.carrinho_atualizar, name='carrinho_atualizar'),
-    path('carrinho/remover/<int:produto_id>/', views.carrinho_remover, name='carrinho_remover'),
-    path('pedido/finalizar/', views.pedido_finalizar, name='pedido_finalizar'),
-    path('pedido/acompanhar/', views.pedido_acompanhar, name='pedido_acompanhar'),
-    path('pedido/<str:codigo>/pagamento/', views.pedido_pagamento, name='pedido_pagamento'),
-    path('pedido/<str:codigo>/', views.pedido_detalhe, name='pedido_detalhe'),
+    path('carrinho/', views.cart_detail, name='carrinho'),
+    path('carrinho/adicionar/<int:product_id>/', views.cart_add, name='carrinho_adicionar'),
+    path('carrinho/atualizar/<int:product_id>/', views.cart_update, name='carrinho_atualizar'),
+    path('carrinho/remover/<int:product_id>/', views.cart_remove, name='carrinho_remover'),
+    path('pedido/finalizar/', views.order_checkout, name='pedido_finalizar'),
+    path('pedido/acompanhar/', views.order_track, name='pedido_acompanhar'),
+    path('pedido/<str:code>/pagamento/', views.order_payment, name='pedido_pagamento'),
+    path('pedido/<str:code>/', views.order_detail, name='pedido_detalhe'),
 ]
