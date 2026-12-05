@@ -10,7 +10,7 @@ Site de pedidos online para uma padaria, feito com Django. O cliente escolhe os 
 - Acompanhamento do pedido por código
 - Painel administrativo para gerenciar produtos, categorias e o andamento dos pedidos
 
-## Tecnologias
+## Tecnologias usadas
 
 - Python 3.13
 - Django 6.1
@@ -19,10 +19,13 @@ Site de pedidos online para uma padaria, feito com Django. O cliente escolhe os 
 
 ## Como rodar
 
+Primeiro clone o repositório:
 ```bash
 git clone git@github.com:CarolZNS/padaria-aa.git
-cd padaria-aa
+```
 
+Rode o python, instale o requirements:
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -36,7 +39,7 @@ python manage.py runserver
 - Site: http://127.0.0.1:8000/
 - Painel administrativo: http://127.0.0.1:8000/admin/
 
-## Estrutura
+## Estrutura de pastas
 
 ```
 config/      configurações do projeto e rotas principais
