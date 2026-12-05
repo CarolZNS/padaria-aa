@@ -30,7 +30,7 @@ class Product(models.Model):
     slug = models.SlugField(max_length=100, unique=True)
     descricao = models.TextField('descrição', blank=True)
     preco = models.DecimalField('preço', max_digits=7, decimal_places=2, validators=[MinValueValidator(0)])
-    # FileField em vez de ImageField para não exigir a dependência Pillow.
+
     imagem = models.FileField(
         upload_to='produtos/',
         blank=True,
